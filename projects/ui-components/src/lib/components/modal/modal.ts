@@ -1,0 +1,95 @@
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Output,
+  ViewChild,
+  Input,
+  OnChanges,
+  SimpleChanges
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'ui-modal',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './modal.html',
+  styleUrls: ['./modal.scss']
+})
+export class ModalComponent implements OnChanges {
+
+  @Input() open = false;
+  @Output() closed = new EventEmitter<void>();
+
+  @ViewChild('modal') modalRef!: ElementRef<HTMLDivElement>;
+
+  private previouslyFocusedElement: HTMLElement | null = null;
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['open']?.currentValue) {
+      this.previouslyFocusedElement = document.activeElement as HTMLElement;
+
+      setTimeout(() => {
+        this.focusFirstElement();
+      });
+    }
+
+  }
+
+  close() {
+    this.open = false;
+    this.closed.emit();
+
+    if (this.previouslyFocusedElement) {
+      this.previouslyFocusedElement.focus();
+    }
+
+  }
+
+  handleKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      this.close();
+    }
+
+    if (event.key === 'Tab') {
+      this.trapFocus(event);
+    }
+
+  }
+
+  private getFocusableElements(): HTMLElement[] {
+    if (!this.modalRef) return [];
+
+    return Array.from(
+      this.modalRef.nativeElement.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      )
+    ) as HTMLElement[];
+
+  }
+
+  private focusFirstElement() {
+    const elements = this.getFocusableElements();
+    if (elements.length) {
+      elements[0].focus();
+    }
+  }
+
+  private trapFocus(event: KeyboardEvent) {
+    const elements = this.getFocusableElements();
+    if (!elements.length) return;
+
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+
+  }
+}

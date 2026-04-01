@@ -1,0 +1,9 @@
+<div class="input-wrapper">
+    <label [attr.for]="id">{{ label }}</label>
+
+    <input [id]="id" type="text" [value]="value" [placeholder]="placeholder" (input)="updateValue($event)"
+        (blur)="onTouched()" [attr.aria-invalid]="invalid" [attr.aria-describedby]="hint ? hintId : null" />
+
+    <small *ngIf="hint" [id]="hintId">{{ hint }}</small>
+
+</div>

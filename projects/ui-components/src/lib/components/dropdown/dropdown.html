@@ -1,0 +1,11 @@
+<div class="dropdown">
+    <button (click)="toggle()">
+        {{ selected || 'Select...' }}
+    </button>
+
+    <ul *ngIf="open">
+        <li *ngFor="let option of options" (click)="select(option)">
+            {{ option }}
+        </li>
+    </ul>
+</div>

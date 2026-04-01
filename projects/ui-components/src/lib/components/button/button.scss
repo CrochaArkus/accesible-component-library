@@ -1,0 +1,31 @@
+:host {
+    display: inline-block;
+}
+
+button {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+
+    &:focus-visible {
+        outline: 2px solid #005fcc;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+:host([data-variant='primary']) button {
+    background: #005fcc;
+    color: white;
+}
+
+:host([data-variant='secondary']) button {
+    background: #e0e0e0;
+    color: #111;
+}

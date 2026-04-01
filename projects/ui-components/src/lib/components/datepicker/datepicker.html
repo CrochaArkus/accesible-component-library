@@ -1,0 +1,7 @@
+<div class="calendar">
+    <div class="grid">
+        <div *ngFor="let day of days" (click)="select(day)">
+            {{ day.getDate() }}
+        </div>
+    </div>
+</div>

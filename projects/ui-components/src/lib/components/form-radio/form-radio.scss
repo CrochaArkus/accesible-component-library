@@ -1,0 +1,20 @@
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+    input {
+        cursor: pointer;
+    }
+
+    span {
+        font-size: 14px;
+    }
+}

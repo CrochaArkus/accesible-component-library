@@ -1,0 +1,22 @@
+<nav class="nav" aria-label="Main navigation">
+    <div class="nav-container">
+        <button class="menu-toggle" (click)="toggleMenu()" (keydown)="handleToggleKey($event)" aria-label="Toggle menu"
+            [attr.aria-expanded]="menuOpen()" aria-controls="menu">
+            ☰
+        </button>
+
+        <ul id="menu" class="menu" [class.open]="menuOpen()" (keydown)="handleMenuKey($event)">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+    Child content goes here. This is the main content area of the page. When the menu is opened, focus will be trapped
+    within the menu until it is closed, ensuring that keyboard users can navigate the menu effectively without losing
+    context of their position on the page.
+</main>

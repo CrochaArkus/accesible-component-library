@@ -1,0 +1,32 @@
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    input {
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: border 0.2s;
+
+        &:focus {
+            border-color: #1976d2;
+        }
+
+        &[aria-invalid="true"] {
+            border-color: red;
+        }
+
+    }
+
+    small {
+        font-size: 12px;
+        color: #666;
+    }
+}

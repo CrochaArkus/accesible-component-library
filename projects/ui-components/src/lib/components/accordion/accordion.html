@@ -1,0 +1,12 @@
+<div class="accordion">
+    <div *ngFor="let item of items; let i = index">
+        <button (click)="toggle(i)">
+            {{ item.title }}
+        </button>
+
+        <div *ngIf="openIndex === i">
+            {{ item.content }}
+        </div>
+
+    </div>
+</div>

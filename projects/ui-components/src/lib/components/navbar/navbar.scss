@@ -1,0 +1,57 @@
+nav {
+    background: #111;
+    color: white;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+    }
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    flex-direction: column;
+}
+
+.menu.open {
+    display: flex;
+}
+
+.menu li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 0;
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+    }
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+    .menu {
+        display: flex !important;
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
