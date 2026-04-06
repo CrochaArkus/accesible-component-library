@@ -44,6 +44,6 @@ export class TableComponent {
   }
 
   totalPages() {
-    return Math.ceil(this.data.length / this.pageSize);
+    return Math.ceil(this.data.length / this.pageSize) || 1;
   }
 }

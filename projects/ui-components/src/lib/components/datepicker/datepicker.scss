@@ -1,15 +1,70 @@
+.datepicker {
+    width: 280px;
+    font-family: sans-serif;
+    user-select: none;
+    outline: none;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+
+    button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+
+        &:focus {
+            outline: 2px solid #1976d2;
+        }
+    }
+}
+
+.current-month {
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
 .grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 4px;
 }
 
-.grid div {
-    padding: 8px;
-    text-align: center;
-    cursor: pointer;
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
 }
 
-.grid div:hover {
-    background: #eee;
+.header-row {
+    font-weight: bold;
+    text-align: center;
+}
+
+.day {
+    border: none;
+    background: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+
+    &:hover {
+        background: #eee;
+    }
+
+    &:focus {
+        outline: 2px solid #1976d2;
+    }
+
+    &.selected {
+        background: #1976d2;
+        color: white;
+    }
+
+    &.today {
+        border: 1px solid #1976d2;
+    }
 }

@@ -4,6 +4,7 @@ import { InputComponent } from '../../projects/ui-components/src/lib/components/
 const meta: Meta<InputComponent> = {
     title: 'Components/FormInput',
     component: InputComponent,
+    tags: ['autodocs']
 };
 
 export default meta;

@@ -1,18 +1,24 @@
-import { Component, Input } from '@angular/core';
+import { AfterContentInit, Component, ContentChildren, Input, QueryList } from '@angular/core';
+import { AccordionItemComponent } from '../accordion-item-component/accordion-item-component';
 
 @Component({
   selector: 'ui-accordion',
   standalone: true,
-  templateUrl: './accordion.html',
-  styleUrls: ['./accordion.scss']
+  template: `<div class='accordion'><ng-content></ng-content></div>`,
+  styleUrl: './accordion.scss'
 })
-export class AccordionComponent {
+export class AccordionComponent implements AfterContentInit {
 
-  @Input() items: { title: string; content: string }[] = [];
+  @ContentChildren(AccordionItemComponent)
+  items!: QueryList<AccordionItemComponent>;
 
-  openIndex: number | null = null;
+  ngAfterContentInit() {
+    this.items.forEach(item => item.active = false);
+  }
 
-  toggle(i: number) {
-    this.openIndex = this.openIndex === i ? null : i;
+  openIndex(index: number) {
+    this.items.forEach((item, i) => {
+      item.active = i === index ? !item.active : false;
+    });
   }
 }

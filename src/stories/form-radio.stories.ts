@@ -4,6 +4,7 @@ import { RadioComponent } from '../../projects/ui-components/src/lib/components/
 const meta: Meta<RadioComponent> = {
     title: 'Components/FormRadio',
     component: RadioComponent,
+    tags: ['autodocs']
 };
 
 export default meta;

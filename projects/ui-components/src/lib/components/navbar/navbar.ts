@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 
 @Component({
   selector: 'ui-navbar',
@@ -7,7 +7,8 @@ import { Component, signal } from '@angular/core';
   styleUrls: ['./navbar.scss'],
 })
 export class Navbar {
-  menuOpen = signal(false);
+  @Input() options: { title: string, url: string }[] = [];
+  @Input() menuOpen = signal(false);
 
   toggleMenu() {
     this.menuOpen.update(v => !v);

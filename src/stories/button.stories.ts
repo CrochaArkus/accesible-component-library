@@ -5,6 +5,18 @@ const meta: Meta<Button> = {
   title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `A button component that can be used to trigger actions or navigate to different pages.
+        Basic Usage:
+\`\`\`html
+<ui-button [label]="Click Me" (click)="handleClick()" [variant]="primary"></ui-button>
+\`\`\`
+In this example, we have a \`ui-button\` component with a label of "Click Me". When the button is clicked, it will trigger the \`handleClick()\` method in the parent component. The button can also be customized with different variants (primary, secondary) and can be disabled when needed. `
+      }
+    }
+  }
 };
 
 export default meta;

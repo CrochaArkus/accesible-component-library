@@ -1,18 +1,28 @@
-import { Component, Input } from '@angular/core';
+import { Component, ContentChildren, QueryList, AfterContentInit, Input } from '@angular/core';
+import { TabComponent } from '../tab/tab';
+import { KeyboardNavDirective } from '../../directives/arrow-nav';
 
 @Component({
   selector: 'ui-tabs',
   standalone: true,
   templateUrl: './tabs.html',
-  styleUrls: ['./tabs.scss']
+  imports: [KeyboardNavDirective]
 })
-export class TabsComponent {
+export class TabsComponent implements AfterContentInit {
+  @ContentChildren(TabComponent) tabs!: QueryList<TabComponent>;
 
-  @Input() tabs: { label: string; content: string }[] = [];
+  @Input() activeIndex = 0;
+  ngAfterContentInit() {
+    if (this.tabs.length) {
+      this.select(this.activeIndex);
+    }
+  }
 
-  active = 0;
+  select(index: number) {
+    this.activeIndex = index;
 
-  select(i: number) {
-    this.active = i;
+    this.tabs.forEach((tab, i) => {
+      tab.active = i === index;
+    });
   }
 }

@@ -1,18 +1,24 @@
 <table>
     <thead>
         <tr>
-            <th *ngFor="let col of columns" (click)="sort(col.key)">
+            @for (col of columns; track $index) {
+            <th (click)="sort(col.key)">
                 {{ col.label }}
             </th>
+            }
         </tr>
     </thead>
 
     <tbody>
-        <tr *ngFor="let row of paginatedData">
-            <td *ngFor="let col of columns">
+        @for (row of paginatedData; track $index) {
+        <tr>
+            @for (col of columns; track $index) {
+            <td>
                 {{ row[col.key] }}
             </td>
+            }
         </tr>
+        }
     </tbody>
 </table>
 

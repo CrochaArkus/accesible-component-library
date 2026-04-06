@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges } from '@angular/core';
 
 @Component({
   selector: 'ui-toast',
@@ -6,18 +6,19 @@ import { Component } from '@angular/core';
   templateUrl: './toast.html',
   styleUrls: ['./toast.scss']
 })
-export class ToastComponent {
+export class ToastComponent implements OnChanges {
 
-  message = '';
-  visible = false;
+  @Input() message = '';
+  @Input() visible = false;
+  @Input() duration = 3000;
 
-  show(msg: string) {
-    this.message = msg;
-    this.visible = true;
+  @Output() visibleChange = new EventEmitter<boolean>();
 
-    setTimeout(() => {
-      this.visible = false;
-    }, 3000);
-
+  ngOnChanges() {
+    if (this.visible) {
+      setTimeout(() => {
+        this.visibleChange.emit(false);
+      }, this.duration);
+    }
   }
 }

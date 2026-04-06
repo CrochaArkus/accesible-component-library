@@ -1,11 +1,16 @@
 <div class="tabs">
-    <div class="tab-headers">
-        <button *ngFor="let tab of tabs; let i = index" (click)="select(i)">
+
+    <div class="tab-headers" role="tablist">
+        @for (tab of tabs; track $index) {
+        <button uiKeyboardNav [currentIndex]="$index" [total]="tabs.length" (navigate)="select($event)"
+            (click)="select($index)" role="tab" [attr.aria-selected]="tab.active" [attr.tabindex]="tab.active ? 0 : -1">
             {{ tab.label }}
         </button>
+        }
     </div>
 
     <div class="tab-content">
-        {{ tabs[active]?.content }}
+        <ng-content></ng-content>
     </div>
+
 </div>

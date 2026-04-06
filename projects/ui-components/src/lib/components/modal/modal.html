@@ -1,16 +1,21 @@
-<div *ngIf="open">
+@if (open) {
+<div>
     <div class="backdrop" (click)="close()"></div>
 
     <div class="modal" #modal role="dialog" aria-modal="true" aria-labelledby="modal-title"
         (keydown)="handleKeydown($event)">
         <div class="modal-content" (click)="$event.stopPropagation()">
-            <h2 id="modal-title">Modal</h2>
+            <h2 id="modal-title">{{title}}</h2>
+            <div class="modal-body">
+                <ng-content select="[modal-body]"></ng-content>
+            </div>
 
-            <ng-content></ng-content>
-
-            <button (click)="close()">Cerrar</button>
+            <footer>
+                <ng-content select="[modal-footer]"></ng-content>
+            </footer>
 
         </div>
 
     </div>
 </div>
+}

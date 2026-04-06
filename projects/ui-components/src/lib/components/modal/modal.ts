@@ -20,7 +20,9 @@ import { CommonModule } from '@angular/common';
 export class ModalComponent implements OnChanges {
 
   @Input() open = false;
+  @Input() title = 'Modal Title';
   @Output() closed = new EventEmitter<void>();
+
 
   @ViewChild('modal') modalRef!: ElementRef<HTMLDivElement>;
 

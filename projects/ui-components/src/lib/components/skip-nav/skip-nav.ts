@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'lib-skip-nav',
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './skip-nav.html',
   styleUrl: './skip-nav.scss',
 })
-export class SkipNav { }
+export class SkipNav {
+  @Input() option = { title: 'Skip to main content', url: '#main-content' };
+}
