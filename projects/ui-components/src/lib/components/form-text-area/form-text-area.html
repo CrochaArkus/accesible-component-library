@@ -1,0 +1,27 @@
+<div class="textarea-wrapper" [class.is-disabled]="disabled" [class.is-invalid]="invalid">
+    <label [attr.for]="id">
+        {{ label }}
+        @if (required) {
+        <span aria-hidden="true" class="required-mark"> *</span>
+        }
+    </label>
+
+    <textarea [id]="id" [rows]="rows" [placeholder]="placeholder" [disabled]="disabled"
+        [attr.maxlength]="maxlength || null" [attr.required]="required || null" [attr.aria-required]="required || null"
+        [attr.aria-invalid]="invalid || null" [attr.aria-describedby]="getDescribedBy()" [style.resize]="resize"
+        (input)="updateValue($event)" (blur)="onTouched()">{{ value }}</textarea>
+
+    @if (maxlength !== null) {
+    <span [id]="id + '-count'" class="char-count" aria-live="polite" aria-atomic="true">
+        {{ remaining }} characters remaining
+    </span>
+    }
+
+    @if (hint && !invalid) {
+    <small [id]="hintId" class="hint">{{ hint }}</small>
+    }
+
+    @if (invalid && errorMessage) {
+    <small [id]="errorId" class="error" role="alert">{{ errorMessage }}</small>
+    }
+</div>

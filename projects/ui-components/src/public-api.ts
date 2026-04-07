@@ -14,3 +14,4 @@ export * from './lib/components/skip-nav/skip-nav';
 export * from './lib/components/table/table';
 export * from './lib/components/tabs/tabs';
 export * from './lib/components/toast/toast';
+export * from './lib/components/form-text-area/form-text-area';
