@@ -6,27 +6,52 @@
     label {
         font-size: 14px;
         font-weight: 500;
+        color: #111;
+    }
+
+    .required-mark {
+        color: #c00;
     }
 
     input {
         padding: 8px 10px;
-        border: 1px solid #ccc;
+        border: 1px solid #767676; // 4.6:1 against white — passes WCAG 1.4.11
         border-radius: 6px;
-        outline: none;
-        transition: border 0.2s;
+        font-size: 14px;
+        color: #111;
+        background: #fff;
+        transition: border-color 0.2s;
 
         &:focus {
-            border-color: #1976d2;
+            outline: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #005fcc;
+            outline-offset: 2px;
+            border-color: #005fcc;
         }
 
         &[aria-invalid="true"] {
-            border-color: red;
+            border-color: #c00; // #c00 on white = 5.9:1 ✅
         }
 
+        &:disabled {
+            background: #f5f5f5;
+            color: #767676;
+            cursor: not-allowed;
+            border-color: #767676;
+        }
     }
 
-    small {
+    .hint {
         font-size: 12px;
-        color: #666;
+        color: #595959; // #595959 on white = 7.0:1 ✅
+    }
+
+    .error {
+        font-size: 12px;
+        color: #c00; // 5.9:1 ✅
+        font-weight: 500;
     }
 }

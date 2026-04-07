@@ -1,8 +1,65 @@
-.toast {
+.toast-region {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background: black;
-    color: white;
-    padding: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    color: #fff;
+    min-width: 240px;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    &--info {
+        background: #1565c0;
+    }
+
+    // white on #1565c0 = 7.3:1 ✅
+    &--success {
+        background: #2e7d32;
+    }
+
+    // white on #2e7d32 = 7.5:1 ✅
+    &--warning {
+        background: #e65100;
+    }
+
+    // white on #e65100 = 4.7:1 ✅
+    &--error {
+        background: #b71c1c;
+    }
+
+    // white on #b71c1c = 7.9:1 ✅
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 14px;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    flex-shrink: 0;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
 }

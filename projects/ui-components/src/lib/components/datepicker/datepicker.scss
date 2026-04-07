@@ -18,7 +18,12 @@
         font-size: 16px;
 
         &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
             outline: 2px solid #1976d2;
+            outline-offset: 2px;
         }
     }
 }
@@ -56,12 +61,22 @@
     }
 
     &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
         outline: 2px solid #1976d2;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #1976d2;
     }
 
     &.selected {
         background: #1976d2;
         color: white;
+
+        &:focus-visible {
+            box-shadow: 0 0 0 2px #1976d2, 0 0 0 4px #ffffff, 0 0 0 6px #1976d2;
+        }
     }
 
     &.today {

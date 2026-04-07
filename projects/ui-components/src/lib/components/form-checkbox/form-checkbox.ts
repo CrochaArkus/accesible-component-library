@@ -5,6 +5,7 @@ let nextId = 0;
 
 @Component({
   selector: 'ui-checkbox',
+  standalone: true,
   templateUrl: './form-checkbox.html',
   styleUrls: ['./form-checkbox.scss'],
   providers: [{
@@ -16,23 +17,33 @@ let nextId = 0;
 export class CheckboxComponent implements ControlValueAccessor {
 
   @Input() label = '';
+  @Input() required = false;
+  @Input() invalid = false;
+  @Input() errorMessage = '';
 
-  id = `ui-checkbox-${nextId++}`;
+  readonly id = `ui-checkbox-${nextId++}`;
+  readonly errorId = `ui-checkbox-error-${nextId}`;
+
   checked = false;
+  disabled = false;
 
-  onChange = (v: any) => { };
+  onChange = (_v: boolean) => { };
   onTouched = () => { };
 
   writeValue(value: boolean) {
     this.checked = !!value;
   }
 
-  registerOnChange(fn: any) {
+  registerOnChange(fn: (v: boolean) => void) {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any) {
+  registerOnTouched(fn: () => void) {
     this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean) {
+    this.disabled = isDisabled;
   }
 
   toggle(event: Event) {
@@ -41,3 +52,4 @@ export class CheckboxComponent implements ControlValueAccessor {
     this.onChange(checked);
   }
 }
+

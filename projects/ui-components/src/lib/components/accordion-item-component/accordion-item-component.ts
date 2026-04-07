@@ -1,4 +1,4 @@
-import { Component, Input, Optional } from '@angular/core';
+import { Component, ElementRef, HostListener, Input, Optional, ViewChild } from '@angular/core';
 import { AccordionComponent } from '../accordion/accordion';
 
 
@@ -17,6 +17,35 @@ export class AccordionItemComponent {
   contentId = `accordion-content-${Math.random()}`;
 
   constructor(@Optional() private accordion: AccordionComponent) { }
+  @ViewChild('btn') btn!: ElementRef;
+  @HostListener('keydown', ['$event'])
+  onKeydown(event: KeyboardEvent) {
+    if (!this.accordion) return;
+    if (event.target !== this.btn.nativeElement) return;
+
+    const items = this.accordion.items.toArray();
+    const index = items.indexOf(this);
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      items[index + 1]?.focus();
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      items[index - 1]?.focus();
+    }
+
+    if (event.key === 'Home') {
+      event.preventDefault();
+      items[0]?.focus();
+    }
+
+    if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
+    }
+  }
 
   handleClick() {
     if (this.accordion) {
@@ -25,5 +54,9 @@ export class AccordionItemComponent {
     } else {
       this.active = !this.active;
     }
+  }
+
+  focus() {
+    this.btn.nativeElement.focus();
   }
 }

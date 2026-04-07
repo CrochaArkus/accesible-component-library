@@ -4,7 +4,7 @@ import { AccordionItemComponent } from '../accordion-item-component/accordion-it
 @Component({
   selector: 'ui-accordion',
   standalone: true,
-  template: `<div class='accordion'><ng-content></ng-content></div>`,
+  templateUrl: './accordion.html',
   styleUrl: './accordion.scss'
 })
 export class AccordionComponent implements AfterContentInit {

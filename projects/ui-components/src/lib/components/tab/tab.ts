@@ -4,14 +4,19 @@ import { Component, Input } from '@angular/core';
   selector: 'ui-tab',
   standalone: true,
   template: `
-    @if (active) {
-      <div class="tab-pane">
-        <ng-content></ng-content>
-      </div>
-    }
+    <div class="tab-pane"
+      [id]="panelId"
+      role="tabpanel"
+      [attr.aria-labelledby]="tabButtonId"
+      [attr.tabindex]="active ? 0 : -1"
+      [hidden]="!active">
+      <ng-content></ng-content>
+    </div>
   `
 })
 export class TabComponent {
   @Input() label = '';
+  @Input() tabButtonId = '';
   active = false;
+  panelId = '';
 }

@@ -5,7 +5,7 @@ import {
   HostListener,
   ElementRef,
   ViewChild,
-  AfterViewInit
+  OnInit
 } from '@angular/core';
 
 import { DatePipe } from '@angular/common';
@@ -17,7 +17,7 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./datepicker.scss'],
   imports: [DatePipe]
 })
-export class DatepickerComponent implements AfterViewInit {
+export class DatepickerComponent implements OnInit {
   @Output() dateChange = new EventEmitter<Date>();
 
   currentDate = new Date();
@@ -26,9 +26,19 @@ export class DatepickerComponent implements AfterViewInit {
 
   weeks: Date[][] = [];
 
+  readonly weekDays = [
+    { short: 'S', full: 'Sunday' },
+    { short: 'M', full: 'Monday' },
+    { short: 'T', full: 'Tuesday' },
+    { short: 'W', full: 'Wednesday' },
+    { short: 'T', full: 'Thursday' },
+    { short: 'F', full: 'Friday' },
+    { short: 'S', full: 'Saturday' },
+  ];
+
   @ViewChild('grid', { static: true }) gridRef!: ElementRef<HTMLDivElement>;
 
-  ngAfterViewInit() {
+  ngOnInit() {
     this.generateCalendar();
   }
 
@@ -83,6 +93,17 @@ export class DatepickerComponent implements AfterViewInit {
     return this.isSameDay(date, today);
   }
 
+  getDateLabel(date: Date): string {
+    return date.toLocaleDateString('en', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+  }
+
+  focusActiveDay() {
+    const btn = this.gridRef.nativeElement.querySelector<HTMLButtonElement>('button[tabindex="0"]');
+    btn?.focus();
+  }
+
   prevMonth() {
     this.currentDate = new Date(
       this.currentDate.getFullYear(),
@@ -103,23 +124,91 @@ export class DatepickerComponent implements AfterViewInit {
 
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent) {
-    const map: Record<string, number> = {
+    const dayDelta: Record<string, number> = {
       ArrowUp: -7,
       ArrowDown: 7,
       ArrowLeft: -1,
       ArrowRight: 1
     };
 
-    if (map[event.key] !== undefined) {
+    if (dayDelta[event.key] !== undefined) {
       event.preventDefault();
+      const prev = this.focusedDate;
       this.focusedDate = new Date(
         this.focusedDate.getFullYear(),
         this.focusedDate.getMonth(),
-        this.focusedDate.getDate() + map[event.key]
+        this.focusedDate.getDate() + dayDelta[event.key]
       );
+      if (
+        this.focusedDate.getMonth() !== prev.getMonth() ||
+        this.focusedDate.getFullYear() !== prev.getFullYear()
+      ) {
+        this.currentDate = new Date(this.focusedDate.getFullYear(), this.focusedDate.getMonth(), 1);
+        this.generateCalendar();
+      }
+      setTimeout(() => this.focusActiveDay());
+    }
+
+    if (event.key === 'PageUp') {
+      event.preventDefault();
+      const target = new Date(
+        this.focusedDate.getFullYear(),
+        this.focusedDate.getMonth() - 1,
+        this.focusedDate.getDate()
+      );
+      // clamp to last day of target month if needed
+      this.focusedDate = new Date(
+        target.getMonth() !== this.focusedDate.getMonth() - 1
+          ? new Date(this.focusedDate.getFullYear(), this.focusedDate.getMonth(), 0)
+          : target
+      );
+      this.currentDate = new Date(this.focusedDate.getFullYear(), this.focusedDate.getMonth(), 1);
+      this.generateCalendar();
+      setTimeout(() => this.focusActiveDay());
+    }
+
+    if (event.key === 'PageDown') {
+      event.preventDefault();
+      const target = new Date(
+        this.focusedDate.getFullYear(),
+        this.focusedDate.getMonth() + 1,
+        this.focusedDate.getDate()
+      );
+      // clamp to last day of target month if needed
+      this.focusedDate = new Date(
+        target.getMonth() !== this.focusedDate.getMonth() + 1
+          ? new Date(this.focusedDate.getFullYear(), this.focusedDate.getMonth() + 2, 0)
+          : target
+      );
+      this.currentDate = new Date(this.focusedDate.getFullYear(), this.focusedDate.getMonth(), 1);
+      this.generateCalendar();
+      setTimeout(() => this.focusActiveDay());
+    }
+
+    if (event.key === 'Home') {
+      event.preventDefault();
+      const dayOfWeek = this.focusedDate.getDay();
+      this.focusedDate = new Date(
+        this.focusedDate.getFullYear(),
+        this.focusedDate.getMonth(),
+        this.focusedDate.getDate() - dayOfWeek
+      );
+      setTimeout(() => this.focusActiveDay());
+    }
+
+    if (event.key === 'End') {
+      event.preventDefault();
+      const dayOfWeek = this.focusedDate.getDay();
+      this.focusedDate = new Date(
+        this.focusedDate.getFullYear(),
+        this.focusedDate.getMonth(),
+        this.focusedDate.getDate() + (6 - dayOfWeek)
+      );
+      setTimeout(() => this.focusActiveDay());
     }
 
     if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
       this.selectDate(this.focusedDate);
     }
   }

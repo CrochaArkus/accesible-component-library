@@ -5,6 +5,7 @@ let nextId = 0;
 
 @Component({
   selector: 'ui-input',
+  standalone: true,
   templateUrl: './form-input.html',
   styleUrls: ['./form-input.scss'],
   providers: [{
@@ -19,14 +20,26 @@ export class InputComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() hint = '';
   @Input() invalid = false;
+  @Input() errorMessage = '';
+  @Input() required = false;
+  @Input() type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' = 'text';
 
   id = `ui-input-${nextId++}`;
   hintId = `${this.id}-hint`;
+  errorId = `${this.id}-error`;
 
   value = '';
+  disabled = false;
 
   onChange = (v: any) => { };
   onTouched = () => { };
+
+  getDescribedBy(): string | null {
+    const ids: string[] = [];
+    if (this.hint && !this.invalid) ids.push(this.hintId);
+    if (this.invalid && this.errorMessage) ids.push(this.errorId);
+    return ids.length ? ids.join(' ') : null;
+  }
 
   writeValue(value: string) {
     this.value = value || '';
@@ -38,6 +51,10 @@ export class InputComponent implements ControlValueAccessor {
 
   registerOnTouched(fn: any) {
     this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean) {
+    this.disabled = isDisabled;
   }
 
   updateValue(event: Event) {

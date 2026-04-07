@@ -10,6 +10,7 @@ import { Component, Input, HostBinding } from '@angular/core';
 
 export class Button {
   @Input() label = '';
+  @Input() ariaLabel = '';
   @Input() disabled = false;
   @Input() variant: 'primary' | 'secondary' = 'primary';
   @Input() type: 'button' | 'submit' | 'reset' = 'button';

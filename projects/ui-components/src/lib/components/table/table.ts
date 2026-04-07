@@ -11,6 +11,9 @@ export class TableComponent {
   @Input() columns: { key: string; label: string }[] = [];
   @Input() data: any[] = [];
   @Input() pageSize = 5;
+  @Input() caption = '';
+
+  readonly captionId = `table-caption-${Math.random().toString(36).slice(2)}`;
 
   currentPage = 1;
   sortKey = '';
@@ -31,7 +34,6 @@ export class TableComponent {
 
     const start = (this.currentPage - 1) * this.pageSize;
     return sorted.slice(start, start + this.pageSize);
-
   }
 
   sort(key: string) {
@@ -43,7 +45,25 @@ export class TableComponent {
     }
   }
 
+  getAriaSort(key: string): 'ascending' | 'descending' | 'none' {
+    if (this.sortKey !== key) return 'none';
+    return this.sortDir === 'asc' ? 'ascending' : 'descending';
+  }
+
+  getSortIcon(key: string): string {
+    if (this.sortKey !== key) return '↕';
+    return this.sortDir === 'asc' ? '↑' : '↓';
+  }
+
   totalPages() {
     return Math.ceil(this.data.length / this.pageSize) || 1;
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) this.currentPage--;
+  }
+
+  nextPage() {
+    if (this.currentPage < this.totalPages()) this.currentPage++;
   }
 }

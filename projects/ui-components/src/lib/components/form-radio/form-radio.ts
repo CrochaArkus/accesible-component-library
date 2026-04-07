@@ -5,6 +5,7 @@ let nextId = 0;
 
 @Component({
   selector: 'ui-radio-group',
+  standalone: true,
   templateUrl: './form-radio.html',
   styleUrls: ['./form-radio.scss'],
   providers: [{
@@ -15,10 +16,17 @@ let nextId = 0;
 })
 export class RadioComponent implements ControlValueAccessor {
 
-  @Input() options: string[] = [];
+  @Input() options: { label: string; value: string }[] = [];
+  @Input() legend = '';
   @Input() name = `ui-radio-${nextId++}`;
+  @Input() required = false;
+  @Input() invalid = false;
+  @Input() errorMessage = '';
+
+  readonly errorId = `ui-radio-error-${nextId}`;
 
   value: string | null = null;
+  disabled = false;
 
   onChange = (v: any) => { };
   onTouched = () => { };
@@ -33,6 +41,10 @@ export class RadioComponent implements ControlValueAccessor {
 
   registerOnTouched(fn: any) {
     this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean) {
+    this.disabled = isDisabled;
   }
 
   select(option: string) {

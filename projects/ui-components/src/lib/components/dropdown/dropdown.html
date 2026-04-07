@@ -1,15 +1,16 @@
 <div class="dropdown">
-    <button (click)="toggle()">
+    <button #btn [id]="buttonId" type="button" aria-haspopup="listbox" [attr.aria-expanded]="open"
+        [attr.aria-controls]="listId" (click)="toggle()">
         {{ selected || 'Select...' }}
     </button>
 
-    @if (open) {
-    <ul>
-        @for (option of options; track option) {
-        <li (click)="select(option)">
+    <ul #list [id]="listId" role="listbox" tabindex="-1" [attr.aria-labelledby]="buttonId"
+        [attr.aria-activedescendant]="activeDescendant" [hidden]="!open">
+        @for (option of options; track option; let i = $index) {
+        <li [id]="optionId(i)" role="option" [attr.aria-selected]="selected === option"
+            [class.active]="activeIndex === i" (click)="select(option, i)">
             {{ option }}
         </li>
         }
     </ul>
-    }
 </div>

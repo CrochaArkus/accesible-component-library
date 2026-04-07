@@ -1,8 +1,46 @@
 .tab-headers {
     display: flex;
-    gap: 10px;
+    gap: 4px;
+    border-bottom: 2px solid #767676;
+}
+
+button[role="tab"] {
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    color: #111;
+    font-size: 1rem;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #005fcc;
+        outline-offset: 2px;
+    }
+
+    &[aria-selected="true"] {
+        border-bottom-color: #005fcc;
+        font-weight: 600;
+        color: #005fcc;
+    }
 }
 
 .tab-content {
     margin-top: 10px;
+}
+
+.tab-pane {
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #005fcc;
+        outline-offset: 2px;
+    }
 }

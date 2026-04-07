@@ -8,7 +8,6 @@ export class KeyboardNavDirective {
 
   @Input() currentIndex = 0;
   @Input() total = 0;
-  @Input() onNavigate!: (index: number) => void;
   @Output() navigate = new EventEmitter<number>();
 
   constructor(private el: ElementRef<HTMLElement>) { }
@@ -40,8 +39,7 @@ export class KeyboardNavDirective {
 
     if (nextIndex !== this.currentIndex) {
       event.preventDefault();
-
-      this.onNavigate(nextIndex);
+      this.navigate.emit(nextIndex);
       items[nextIndex]?.focus();
     }
   }

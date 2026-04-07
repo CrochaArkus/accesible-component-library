@@ -23,30 +23,25 @@ export class ModalComponent implements OnChanges {
   @Input() title = 'Modal Title';
   @Output() closed = new EventEmitter<void>();
 
+  readonly titleId = `modal-title-${Math.random().toString(36).slice(2)}`;
+  readonly bodyId = `modal-body-${Math.random().toString(36).slice(2)}`;
 
   @ViewChild('modal') modalRef!: ElementRef<HTMLDivElement>;
+  @ViewChild('closeBtn') closeBtnRef!: ElementRef<HTMLButtonElement>;
 
   private previouslyFocusedElement: HTMLElement | null = null;
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['open']?.currentValue) {
       this.previouslyFocusedElement = document.activeElement as HTMLElement;
-
-      setTimeout(() => {
-        this.focusFirstElement();
-      });
+      setTimeout(() => this.focusFirstElement());
     }
-
   }
 
   close() {
     this.open = false;
     this.closed.emit();
-
-    if (this.previouslyFocusedElement) {
-      this.previouslyFocusedElement.focus();
-    }
-
+    setTimeout(() => this.previouslyFocusedElement?.focus());
   }
 
   handleKeydown(event: KeyboardEvent) {
@@ -57,18 +52,15 @@ export class ModalComponent implements OnChanges {
     if (event.key === 'Tab') {
       this.trapFocus(event);
     }
-
   }
 
   private getFocusableElements(): HTMLElement[] {
     if (!this.modalRef) return [];
-
     return Array.from(
-      this.modalRef.nativeElement.querySelectorAll(
+      this.modalRef.nativeElement.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
       )
-    ) as HTMLElement[];
-
+    );
   }
 
   private focusFirstElement() {
@@ -92,6 +84,6 @@ export class ModalComponent implements OnChanges {
       event.preventDefault();
       first.focus();
     }
-
   }
 }
+

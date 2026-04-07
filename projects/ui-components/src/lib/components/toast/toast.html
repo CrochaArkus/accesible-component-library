@@ -1,5 +1,10 @@
-@if (visible) {
-<div class="toast">
-    {{ message }}
+<div class="toast-region" [attr.role]="type === 'error' ? 'alert' : 'status'" aria-atomic="true">
+    @if (visible) {
+    <div class="toast" [class]="'toast toast--' + type">
+        <span class="toast-message">{{ message }}</span>
+        <button type="button" class="toast-close" (click)="dismiss()" aria-label="Dismiss notification">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    }
 </div>
-}

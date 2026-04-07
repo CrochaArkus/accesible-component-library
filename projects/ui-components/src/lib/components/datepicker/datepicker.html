@@ -1,35 +1,37 @@
-<div class="datepicker" role="application">
+<div class="datepicker">
     <div class="header">
-        <button (click)="prevMonth()" aria-label="Mes anterior">
+        <button type="button" (click)="prevMonth()" aria-label="Previous month">
             ◀
         </button>
 
-        <div aria-live="polite" class="current-month">
+        <div aria-live="polite" aria-atomic="true" class="current-month">
             {{ currentDate | date: 'MMMM yyyy' }}
         </div>
 
-        <button (click)="nextMonth()" aria-label="Mes siguiente">
+        <button type="button" (click)="nextMonth()" aria-label="Next month">
             ▶
         </button>
     </div>
 
-    <div #grid class="grid" role="grid" tabindex="0" aria-label="Calendario">
+    <div #grid class="grid" role="grid" [attr.aria-label]="'Calendar of ' + (currentDate | date: 'MMMM yyyy')">
         <div class="week header-row" role="row">
-            @for (day of ['D','L','M','M','J','V','S']; track day) {
+            @for (day of weekDays; track day.full) {
             <div role="columnheader">
-                {{ day }}
+                <abbr [title]="day.full">{{ day.short }}</abbr>
             </div>
             }
-
         </div>
-        @for (week of weeks; track week) {
+        @for (week of weeks; track $index) {
         <div class="week" role="row">
-            @for (day of week; track day) {
-            <button role="gridcell" class="day" [class.selected]="selectedDate && isSameDay(day, selectedDate)"
-                [class.today]="isToday(day)" [attr.aria-selected]="selectedDate && isSameDay(day, selectedDate)"
-                (click)="selectDate(day)" [tabindex]="isSameDay(day, focusedDate) ? 0 : -1">
-                {{ day.getDate() }}
-            </button>
+            @for (day of week; track day.getTime()) {
+            <div role="gridcell" [attr.aria-selected]="selectedDate ? isSameDay(day, selectedDate) : false">
+                <button type="button" class="day" [class.selected]="selectedDate && isSameDay(day, selectedDate)"
+                    [class.today]="isToday(day)" [attr.aria-label]="getDateLabel(day)"
+                    [attr.aria-current]="isToday(day) ? 'date' : null" (click)="selectDate(day)"
+                    [tabindex]="isSameDay(day, focusedDate) ? 0 : -1">
+                    {{ day.getDate() }}
+                </button>
+            </div>
             }
         </div>
         }

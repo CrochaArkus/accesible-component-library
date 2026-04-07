@@ -2,8 +2,9 @@
 
     <div class="tab-headers" role="tablist">
         @for (tab of tabs; track $index) {
-        <button uiKeyboardNav [currentIndex]="$index" [total]="tabs.length" (navigate)="select($event)"
-            (click)="select($index)" role="tab" [attr.aria-selected]="tab.active" [attr.tabindex]="tab.active ? 0 : -1">
+        <button type="button" uiKeyboardNav [currentIndex]="$index" [total]="tabs.length" (navigate)="select($event)"
+            (click)="select($index)" role="tab" [id]="tab.tabButtonId" [attr.aria-selected]="tab.active"
+            [attr.aria-controls]="tab.panelId" [attr.tabindex]="tab.active ? 0 : -1">
             {{ tab.label }}
         </button>
         }

@@ -1,4 +1,16 @@
-<label class="checkbox">
-    <input type="checkbox" [id]="id" [checked]="checked" (change)="toggle($event)" (blur)="onTouched()" />
-
-    <span>{{ label }}</span> </label>
+<div class="checkbox-wrapper" [class.is-disabled]="disabled" [class.is-invalid]="invalid">
+    <label class="checkbox" [for]="id">
+        <input type="checkbox" [id]="id" [checked]="checked" [required]="required" [disabled]="disabled"
+            [attr.aria-invalid]="invalid || null" [attr.aria-describedby]="invalid && errorMessage ? errorId : null"
+            (change)="toggle($event)" (blur)="onTouched()" />
+        <span class="checkbox-label">
+            {{ label }}
+            @if (required) {
+            <span class="required-mark" aria-hidden="true"> *</span>
+            }
+        </span>
+    </label>
+    @if (invalid && errorMessage) {
+    <small [id]="errorId" class="error-message" role="alert">{{ errorMessage }}</small>
+    }
+</div>

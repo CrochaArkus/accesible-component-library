@@ -1,12 +1,12 @@
 <div class="accordion-item">
-    <button (click)="handleClick()" [attr.aria-expanded]="active" [attr.aria-controls]="contentId" [id]="buttonId"
-        class="accordion-trigger">
-        {{ title }}
-    </button>
+    <h3 class="accordion-heading">
+        <button #btn type="button" (click)="handleClick()" [attr.aria-expanded]="active"
+            [attr.aria-controls]="contentId" [id]="buttonId" class="accordion-trigger">
+            {{ title }}
+        </button>
+    </h3>
 
-    @if (active) {
-    <div role="region" [id]="contentId" [attr.aria-labelledby]="buttonId" class="accordion-content">
+    <div role="region" [id]="contentId" [attr.aria-labelledby]="buttonId" class="accordion-content" [hidden]="!active">
         <ng-content></ng-content>
     </div>
-    }
 </div>

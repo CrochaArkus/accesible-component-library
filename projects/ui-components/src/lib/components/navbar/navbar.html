@@ -1,11 +1,11 @@
 <nav class="nav" aria-label="Main navigation">
     <div class="nav-container">
-        <button class="menu-toggle" (click)="toggleMenu()" (keydown)="handleToggleKey($event)" aria-label="Toggle menu"
+        <button #toggleBtn type="button" class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu"
             [attr.aria-expanded]="menuOpen()" aria-controls="menu">
-            ☰
+            <span aria-hidden="true">&#9776;</span>
         </button>
 
-        <ul id="menu" class="menu" [class.open]="menuOpen()" (keydown)="handleMenuKey($event)">
+        <ul #menuEl id="menu" class="menu" [class.open]="menuOpen()" (keydown)="handleMenuKey($event)">
             @for (option of options; track $index) {
             <li><a [href]="option.url">{{ option.title }}</a></li>
             }

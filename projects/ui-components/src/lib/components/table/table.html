@@ -1,29 +1,45 @@
-<table>
-    <thead>
-        <tr>
-            @for (col of columns; track $index) {
-            <th (click)="sort(col.key)">
-                {{ col.label }}
-            </th>
-            }
-        </tr>
-    </thead>
-
-    <tbody>
-        @for (row of paginatedData; track $index) {
-        <tr>
-            @for (col of columns; track $index) {
-            <td>
-                {{ row[col.key] }}
-            </td>
-            }
-        </tr>
+<div class="table-wrapper">
+    <table [attr.aria-label]="caption || null" [attr.aria-labelledby]="caption ? null : captionId">
+        @if (!caption) {
+        <caption [id]="captionId" class="visually-hidden">Data table</caption>
         }
-    </tbody>
-</table>
 
-<div class="pagination">
-    <button (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">Prev</button>
-    <span>{{ currentPage }} / {{ totalPages() }}</span>
-    <button (click)="currentPage = currentPage + 1" [disabled]="currentPage === totalPages()">Next</button>
+        <thead>
+            <tr>
+                @for (col of columns; track col.key) {
+                <th scope="col" [attr.aria-sort]="getAriaSort(col.key)">
+                    <button type="button" class="sort-btn" (click)="sort(col.key)">
+                        {{ col.label }}
+                        <span aria-hidden="true" class="sort-icon">{{ getSortIcon(col.key) }}</span>
+                    </button>
+                </th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (row of paginatedData; track $index; let i = $index) {
+            <tr>
+                @for (col of columns; track col.key) {
+                <td>{{ row[col.key] }}</td>
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <div aria-live="polite" aria-atomic="true" class="visually-hidden">
+        Page {{ currentPage }} of {{ totalPages() }}
+    </div>
+
+    <nav class="pagination" [attr.aria-label]="'Table pagination'">
+        <button type="button" (click)="prevPage()" [disabled]="currentPage === 1" [attr.aria-label]="'Previous page'">
+            Prev
+        </button>
+        <span aria-hidden="true">{{ currentPage }} / {{ totalPages() }}</span>
+        <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages()"
+            [attr.aria-label]="'Next page'">
+            Next
+        </button>
+    </nav>
 </div>
