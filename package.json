@@ -10,7 +10,8 @@
     "test:lib": "ng test ui-components",
     "test:all": "ng test && ng test ui-components",
     "lint": "ng lint",
-    "storybook": "ng run accesible-component-library:storybook"
+    "storybook": "ng run accesible-component-library:storybook",
+    "build-storybook": "ng run accesible-component-library:build-storybook"
   },
   "private": true,
   "packageManager": "npm@10.9.2",
