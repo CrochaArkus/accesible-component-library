@@ -30,7 +30,7 @@ An inline calendar datepicker that implements the [WAI-ARIA Date Picker Dialog P
 | \`role="row"\` | Each week \`<div>\` | Always | Marks a row in the grid (header row and each week row). |
 | \`role="columnheader"\` | Day-name cells | Always | Identifies the Mon–Sun abbreviation headers as column headers. Each uses an \`<abbr>\` whose \`title\` is the full day name (e.g. *"Monday"*) for screen readers. |
 | \`role="gridcell"\` | Each day cell \`<div>\` | Always | Identifies each individual day slot. Owns the interactive \`<button>\`. |
-| \`aria-selected="true\|false"\` | \`<div role="gridcell">\` | \`isSameDay(day, selectedDate)\` | Reflects the selected date within the grid. \`false\` when no date is selected or the cell is not the selected day. |
+| \`aria-selected="true|false"\` | \`<div role="gridcell">\` | \`isSameDay(day, selectedDate)\` | Reflects the selected date within the grid. \`false\` when no date is selected or the cell is not the selected day. |
 | \`aria-label="[Full date string]"\` | Day \`<button>\` | Always | Provides a verbose accessible name such as *"Wednesday, 5 April 2026"* via \`getDateLabel()\`, replacing the bare number. |
 | \`aria-current="date"\` | Day \`<button>\` | \`isToday(day)\` | Identifies today's date to screen readers. Omitted (\`null\`) for all other days. |
 | \`aria-live="polite"\` | Month/year heading \`<div>\` | Always | Announces the new month name automatically when the user navigates between months, without interrupting ongoing speech. |
@@ -115,3 +115,4 @@ export default meta;
 type Story = StoryObj<DatepickerComponent>;
 
 export const Default: Story = {};
+

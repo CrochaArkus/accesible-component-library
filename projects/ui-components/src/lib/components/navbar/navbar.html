@@ -5,7 +5,7 @@
             <span aria-hidden="true">&#9776;</span>
         </button>
 
-        <ul #menuEl id="menu" class="menu" [class.open]="menuOpen()" (keydown)="handleMenuKey($event)">
+        <ul #menuEl id="menu" class="menu" [class.open]="menuOpen()" tabindex="-1" (keydown)="handleMenuKey($event)">
             @for (option of options; track $index) {
             <li><a [href]="option.url">{{ option.title }}</a></li>
             }

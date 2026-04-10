@@ -47,7 +47,7 @@ data = [
 | \`aria-labelledby="[captionId]"\` | \`<table>\` | No \`[caption]\` input | References the visually-hidden \`<caption>\` element generated automatically. Ensures the table always has an accessible name. |
 | \`<caption class="visually-hidden">\` | \`<caption>\` | No \`[caption]\` input | Provides a default *"Data table"* caption read by screen readers but hidden visually via the \`.visually-hidden\` utility class. |
 | \`scope="col"\` | Each \`<th>\` | Always | Associates each header cell with its column, satisfying [WCAG 1.3.1](https://www.w3.org/TR/WCAG21/#info-and-relationships). Allows screen readers to announce the column name before each data cell. |
-| \`aria-sort="ascending\|descending\|none"\` | Each \`<th>\` | Reflects sort state | Communicates the current sort direction to screen readers. \`"none"\` is set on unsorted columns (not omitted), satisfying the ARIA spec requirement that all sortable columns carry the attribute. |
+| \`aria-sort="ascending|descending|none"\` | Each \`<th>\` | Reflects sort state | Communicates the current sort direction to screen readers. \`"none"\` is set on unsorted columns (not omitted), satisfying the ARIA spec requirement that all sortable columns carry the attribute. |
 | \`aria-hidden="true"\` | Sort icon \`<span>\` | Always | Hides the decorative ↕ / ↑ / ↓ characters from AT; \`aria-sort\` communicates the sort state programmatically. |
 | \`aria-label="Previous page"\` | Prev \`<button>\` | Always | Names the button for screen readers. |
 | \`aria-label="Next page"\` | Next \`<button>\` | Always | Names the button for screen readers. |
@@ -151,3 +151,4 @@ export const Default: Story = {
     `
   })
 };
+

@@ -40,7 +40,7 @@ An accordion component that allows users to expand and collapse sections of cont
 
 | Attribute | Element | Description |
 |---|---|---|
-| \`aria-expanded="true\|false"\` | Trigger \`<button>\` | Reflects whether the associated panel is open or closed. Updated on every toggle. |
+| \`aria-expanded="true|false"\` | Trigger \`<button>\` | Reflects whether the associated panel is open or closed. Updated on every toggle. |
 | \`aria-controls="[panelId]"\` | Trigger \`<button>\` | Points to the \`id\` of the controlled content region. |
 | \`role="region"\` | Content panel \`<div>\` | Marks the panel as a landmark region, surfaced in screen-reader landmark navigation. |
 | \`aria-labelledby="[buttonId]"\` | Content panel \`<div>\` | Names the region after its trigger button so screen readers announce *"Section 1 – region"*. |

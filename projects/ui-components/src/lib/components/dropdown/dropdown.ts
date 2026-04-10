@@ -32,7 +32,7 @@ export class DropdownComponent {
   }
 
   toggle() {
-    this.open ? this.close() : this.openDropdown();
+    if (this.open) { this.close(); } else { this.openDropdown(); }
   }
 
   openDropdown() {

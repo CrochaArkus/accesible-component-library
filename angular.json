@@ -72,6 +72,15 @@
         "test": {
           "builder": "@angular/build:unit-test"
         },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
+        },
         "storybook": {
           "builder": "@storybook/angular:start-storybook",
           "options": {
@@ -126,6 +135,15 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/ui-components/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/ui-components/**/*.ts",
+              "projects/ui-components/**/*.html"
+            ]
           }
         },
         "storybook": {

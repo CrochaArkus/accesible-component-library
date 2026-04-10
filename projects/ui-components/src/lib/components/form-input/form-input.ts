@@ -31,7 +31,7 @@ export class InputComponent implements ControlValueAccessor {
   value = '';
   disabled = false;
 
-  onChange = (v: any) => { };
+  onChange = (_value: string) => { };
   onTouched = () => { };
 
   getDescribedBy(): string | null {
@@ -45,11 +45,11 @@ export class InputComponent implements ControlValueAccessor {
     this.value = value || '';
   }
 
-  registerOnChange(fn: any) {
+  registerOnChange(fn: (value: string) => void) {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any) {
+  registerOnTouched(fn: () => void) {
     this.onTouched = fn;
   }
 

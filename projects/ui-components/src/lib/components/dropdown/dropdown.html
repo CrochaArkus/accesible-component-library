@@ -1,6 +1,6 @@
 <div class="dropdown">
     <button #btn [id]="buttonId" type="button" aria-haspopup="listbox" [attr.aria-expanded]="open"
-        [attr.aria-controls]="listId" (click)="toggle()">
+        [attr.aria-controls]="open ? listId : null" (click)="toggle()">
         {{ selected || 'Select...' }}
     </button>
 
@@ -8,7 +8,7 @@
         [attr.aria-activedescendant]="activeDescendant" [hidden]="!open">
         @for (option of options; track option; let i = $index) {
         <li [id]="optionId(i)" role="option" [attr.aria-selected]="selected === option"
-            [class.active]="activeIndex === i" (click)="select(option, i)">
+            [class.active]="activeIndex === i" (click)="select(option, i)" (keydown.enter)="select(option, i)">
             {{ option }}
         </li>
         }

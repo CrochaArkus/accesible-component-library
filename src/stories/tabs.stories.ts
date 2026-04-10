@@ -39,7 +39,7 @@ A tabs widget following the [WAI-ARIA Tabs Pattern](https://www.w3.org/WAI/ARIA/
 |---|---|---|---|
 | \`role="tablist"\` | \`.tab-headers\` wrapper | Always | Groups all tab buttons into a widget landmark recognisable by screen readers. |
 | \`role="tab"\` | Each \`<button>\` in the header | Always | Identifies each button as a tab control inside the \`tablist\`. |
-| \`aria-selected="true\|false"\` | Each \`<button role="tab">\` | Reflects active state | Communicates the selected tab to screen readers; announced as *"selected"* or *"not selected"* alongside the tab label. |
+| \`aria-selected="true|false"\` | Each \`<button role="tab">\` | Reflects active state | Communicates the selected tab to screen readers; announced as *"selected"* or *"not selected"* alongside the tab label. |
 | \`aria-controls="[panelId]"\` | Each \`<button role="tab">\` | Always | Associates the tab button with its corresponding panel by ID, forming an explicit relationship. |
 | \`tabindex="0"\` | Active \`<button role="tab">\` | Only active tab | Part of the **roving-tabindex** implementation — only the active tab is in the natural tab order. |
 | \`tabindex="-1"\` | Inactive \`<button role="tab">\` elements | Non-active tabs | Removes inactive tabs from the tab order; arrow-key navigation moves focus between them. |
@@ -131,3 +131,4 @@ export const Default: Story = {
     `
   })
 };
+

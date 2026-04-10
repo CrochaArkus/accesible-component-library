@@ -9,7 +9,7 @@ import { Component, Input } from '@angular/core';
 export class TableComponent {
 
   @Input() columns: { key: string; label: string }[] = [];
-  @Input() data: any[] = [];
+  @Input() data: Record<string, unknown>[] = [];
   @Input() pageSize = 5;
   @Input() caption = '';
 
@@ -20,12 +20,12 @@ export class TableComponent {
   sortDir: 'asc' | 'desc' = 'asc';
 
   get paginatedData() {
-    let sorted = [...this.data];
+    const sorted = [...this.data];
 
     if (this.sortKey) {
       sorted.sort((a, b) => {
-        const valA = a[this.sortKey];
-        const valB = b[this.sortKey];
+        const valA = a[this.sortKey] as string | number;
+        const valB = b[this.sortKey] as string | number;
         return this.sortDir === 'asc'
           ? valA > valB ? 1 : -1
           : valA < valB ? 1 : -1;

@@ -28,18 +28,18 @@ export class RadioComponent implements ControlValueAccessor {
   value: string | null = null;
   disabled = false;
 
-  onChange = (v: any) => { };
+  onChange = (_value: string) => { };
   onTouched = () => { };
 
   writeValue(value: string) {
     this.value = value;
   }
 
-  registerOnChange(fn: any) {
+  registerOnChange(fn: (value: string) => void) {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any) {
+  registerOnTouched(fn: () => void) {
     this.onTouched = fn;
   }
 

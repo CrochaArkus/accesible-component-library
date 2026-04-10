@@ -34,7 +34,7 @@ export class FormTextArea implements ControlValueAccessor {
   value = '';
   disabled = false;
 
-  onChange = (_v: string) => { };
+  onChange = (_value: string) => { };
   onTouched = () => { };
 
   get remaining(): number | null {

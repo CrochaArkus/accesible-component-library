@@ -37,7 +37,7 @@ navOptions = [
 |---|---|---|---|
 | \`aria-label="Main navigation"\` | \`<nav>\` | Always | Names the navigation landmark. Required when a page has multiple \`<nav>\` elements so screen-reader landmark lists can distinguish them. |
 | \`aria-label="Toggle menu"\` | Hamburger \`<button>\` | Always | Names the toggle button since it contains only a decorative glyph (\`☰\`) with no visible text. |
-| \`aria-expanded="true\|false"\` | Hamburger \`<button>\` | Reflects \`menuOpen\` signal | Announces whether the mobile menu is currently open or collapsed. Updates reactively via Angular's signal. |
+| \`aria-expanded="true|false"\` | Hamburger \`<button>\` | Reflects \`menuOpen\` signal | Announces whether the mobile menu is currently open or collapsed. Updates reactively via Angular's signal. |
 | \`aria-controls="menu"\` | Hamburger \`<button>\` | Always | References the \`id="menu"\` of the \`<ul>\` it controls, making the relationship explicit to AT. |
 | \`aria-hidden="true"\` | Hamburger glyph \`<span>\` | Always | Hides the decorative \`☰\` character from screen readers; the button's \`aria-label\` provides the accessible name instead. |
 

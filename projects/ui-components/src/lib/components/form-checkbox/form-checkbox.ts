@@ -27,14 +27,14 @@ export class CheckboxComponent implements ControlValueAccessor {
   checked = false;
   disabled = false;
 
-  onChange = (_v: boolean) => { };
+  onChange = (_checked: boolean) => { };
   onTouched = () => { };
 
   writeValue(value: boolean) {
     this.checked = !!value;
   }
 
-  registerOnChange(fn: (v: boolean) => void) {
+  registerOnChange(fn: (checked: boolean) => void) {
     this.onChange = fn;
   }
 

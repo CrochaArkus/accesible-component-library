@@ -29,13 +29,13 @@ A select-like dropdown that implements the [WAI-ARIA Listbox Pattern](https://ww
 | Attribute | Element | Value / Condition | Description |
 |---|---|---|---|
 | \`aria-haspopup="listbox"\` | Trigger \`<button>\` | Always | Tells screen readers that activating this button opens a listbox popup, not a menu or dialog. |
-| \`aria-expanded="true\|false"\` | Trigger \`<button>\` | Reflects \`open\` state | Announces whether the listbox is currently visible. |
+| \`aria-expanded="true|false"\` | Trigger \`<button>\` | Reflects \`open\` state | Announces whether the listbox is currently visible. |
 | \`aria-controls="[listId]"\` | Trigger \`<button>\` | Always | Points to the \`id\` of the owned \`<ul role="listbox">\`, making the relationship explicit to AT. |
 | \`role="listbox"\` | \`<ul>\` | Always | Identifies the list as a listbox widget. |
 | \`aria-labelledby="[buttonId]"\` | \`<ul>\` | Always | Names the listbox after the trigger button, so VoiceOver/NVDA announce *"Select… listbox"*. |
 | \`aria-activedescendant="[optionId]"\` | \`<ul>\` | When open | Points to the \`id\` of the currently highlighted option. Screen readers announce the active option as the user presses Arrow keys — without moving DOM focus off the listbox. Set to \`null\` when closed. |
 | \`role="option"\` | Each \`<li>\` | Always | Identifies each list item as a selectable option within the listbox. |
-| \`aria-selected="true\|false"\` | Each \`<li>\` | \`selected === option\` | Marks the currently selected option. All other options carry \`aria-selected="false"\`. |
+| \`aria-selected="true|false"\` | Each \`<li>\` | \`selected === option\` | Marks the currently selected option. All other options carry \`aria-selected="false"\`. |
 
 > **Collapsed state visibility**: The listbox uses \`[hidden]\` (not \`*ngIf\`) so that the DOM nodes and ARIA ID relationships remain available when the list is closed. Screen readers correctly skip \`hidden\` content.
 
@@ -116,3 +116,4 @@ export const Default: Story = {
     options: ['Option 1', 'Option 2', 'Option 3'],
   },
 };
+

@@ -164,3 +164,4 @@ export const ResizeNone: Story = {
         resize: 'none',
     },
 };
+

@@ -1,0 +1,211 @@
+<!-- Skip navigation link (visible on focus) -->
+<lib-skip-nav [option]="{ title: 'Skip to main content', url: '#main-content' }" />
+
+<!-- Navbar -->
+<ui-navbar [options]="navOptions" />
+
+<!-- Main content -->
+<main id="main-content" tabindex="-1">
+
+    <header class="page-header">
+        <h1>Accessible Component Library</h1>
+        <p class="page-subtitle">
+            Demo screen optimized for screen readers (NVDA, JAWS, VoiceOver).
+            All components comply with WCAG 2.1 Level AA guidelines.
+        </p>
+    </header>
+
+    <!-- ── BUTTONS ────────────────────────────────────────────────── -->
+    <section id="section-buttons" aria-labelledby="heading-buttons">
+        <h2 id="heading-buttons">Buttons</h2>
+        <p>Available button variants. Activate with <kbd>Enter</kbd> or <kbd>Space</kbd>.</p>
+
+        <div class="button-group" role="group" aria-label="Button examples">
+            <ui-button label="Primary" variant="primary" ariaLabel="Primary button"
+                (click)="showToast('Primary button activated.', 'info')" />
+            <ui-button label="Secondary" variant="secondary" ariaLabel="Secondary button"
+                (click)="showToast('Secondary button activated.', 'info')" />
+            <ui-button label="Disabled" variant="primary" ariaLabel="Disabled button (not interactive)"
+                [disabled]="true" />
+        </div>
+    </section>
+
+    <!-- ── ACCORDION ───────────────────────────────────────────────── -->
+    <section id="section-accordion" aria-labelledby="heading-accordion">
+        <h2 id="heading-accordion">Accordion</h2>
+        <p>Expand or collapse sections with <kbd>Enter</kbd>. Navigate between panels with <kbd>↑</kbd> and
+            <kbd>↓</kbd>.
+        </p>
+
+        <ui-accordion>
+            <ui-accordion-item title="What is web accessibility?">
+                Web accessibility means that websites, tools and web technologies are designed
+                and developed so that people with disabilities can use them.
+            </ui-accordion-item>
+            <ui-accordion-item title="What is WCAG?">
+                The Web Content Accessibility Guidelines (WCAG) are a set of recommendations
+                for making web content more accessible, primarily for people with disabilities.
+            </ui-accordion-item>
+            <ui-accordion-item title="What are screen readers?">
+                They are programs that interpret on-screen text and convert it to speech or Braille,
+                allowing blind or low-vision people to use computers and mobile devices.
+                Popular examples: NVDA, JAWS and VoiceOver.
+            </ui-accordion-item>
+        </ui-accordion>
+    </section>
+
+    <!-- ── TABS ───────────────────────────────────────────────── -->
+    <section id="section-tabs" aria-labelledby="heading-tabs">
+        <h2 id="heading-tabs">Tabs</h2>
+        <p>Switch tabs with <kbd>←</kbd> and <kbd>→</kbd>. Access the panel with <kbd>Tab</kbd>.</p>
+
+        <ui-tabs>
+            <ui-tab label="Description">
+                <p>This section contains the general description of the selected component.
+                    It is useful for providing a clear and concise introduction to the user.</p>
+            </ui-tab>
+            <ui-tab label="Usage">
+                <p>This section describes how to use the component, including code examples
+                    and typical use cases in real-world applications.</p>
+            </ui-tab>
+            <ui-tab label="Accessibility">
+                <p>This panel details the accessibility features: ARIA roles, keyboard navigation
+                    and screen reader compatibility.</p>
+            </ui-tab>
+        </ui-tabs>
+    </section>
+
+    <!-- ── DROPDOWN ───────────────────────────────────────────────── -->
+    <section id="section-dropdown" aria-labelledby="heading-dropdown">
+        <h2 id="heading-dropdown">Dropdown</h2>
+        <p>Open with <kbd>Enter</kbd>, navigate with <kbd>↑</kbd> / <kbd>↓</kbd>, select with <kbd>Enter</kbd>, close
+            with <kbd>Esc</kbd>.</p>
+
+        <div class="field-wrapper">
+            <span class="field-label" id="dropdown-label">Select a category</span>
+            <ui-dropdown [options]="dropdownOptions"
+                (selectedChange)="selectedDropdown = $event; showToast('You selected: ' + $event, 'info')"
+                aria-labelledby="dropdown-label" />
+            @if (selectedDropdown) {
+            <p class="field-hint" aria-live="polite">Selected option: <strong>{{ selectedDropdown }}</strong></p>
+            }
+        </div>
+    </section>
+
+    <!-- ── FORM ─────────────────────────────────────────────── -->
+    <section id="section-form" aria-labelledby="heading-form">
+        <h2 id="heading-form">Registration Form</h2>
+        <p>Fill in all fields. Required fields are marked with <abbr title="required">*</abbr>.</p>
+
+        <form (ngSubmit)="onSubmit()" novalidate aria-label="User registration form">
+
+            <div class="form-grid">
+                <!-- Name -->
+                <div class="field-wrapper">
+                    <ui-input label="Full name" placeholder="e.g. Jane Smith" hint="Enter your first and last name."
+                        [required]="true" [(ngModel)]="inputName" name="inputName" />
+                </div>
+
+                <!-- Email -->
+                <div class="field-wrapper">
+                    <ui-input label="Email address" placeholder="example@email.com" type="email"
+                        hint="We will use this email to contact you." [required]="true" [(ngModel)]="inputEmail"
+                        name="inputEmail" />
+                </div>
+
+                <!-- Password -->
+                <div class="field-wrapper">
+                    <ui-input label="Password" placeholder="Minimum 8 characters" type="password"
+                        hint="Must contain letters and numbers." [required]="true" [(ngModel)]="inputPassword"
+                        name="inputPassword" />
+                </div>
+            </div>
+
+            <!-- Radio -->
+            <div class="field-wrapper">
+                <ui-radio-group legend="Gender" [options]="radioOptions" [(ngModel)]="radioValue" name="radioValue" />
+            </div>
+
+            <!-- Textarea -->
+            <div class="field-wrapper">
+                <ui-textarea label="Message or comment" placeholder="Write your message here..."
+                    hint="Maximum 300 characters." [maxlength]="300" [rows]="4" [(ngModel)]="textareaValue"
+                    name="textareaValue" />
+            </div>
+
+            <!-- Checkbox -->
+            <div class="field-wrapper">
+                <ui-checkbox label="I accept the terms and conditions" [required]="true" [(ngModel)]="checkboxTerms"
+                    name="checkboxTerms" />
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+                <ui-button label="Submit Form" type="submit" variant="primary" ariaLabel="Submit registration form" />
+                <ui-button label="Cancel" type="button" variant="secondary" ariaLabel="Cancel and clear form"
+                    (click)="showToast('Form cancelled.', 'warning')" />
+            </div>
+        </form>
+    </section>
+
+    <!-- ── DATEPICKER ─────────────────────────────────────────────── -->
+    <section id="section-datepicker" aria-labelledby="heading-datepicker">
+        <h2 id="heading-datepicker">Date Picker</h2>
+        <p>Navigate the calendar with arrow keys. Select a date with <kbd>Enter</kbd>.</p>
+
+        <div class="datepicker-wrapper" aria-label="Interactive date picker">
+            <ui-datepicker (dateChange)="showToast('Date selected: ' + $event.toLocaleDateString('en-US'), 'info')" />
+        </div>
+    </section>
+
+    <!-- ── TABLE ──────────────────────────────────────────────────── -->
+    <section id="section-table" aria-labelledby="heading-table">
+        <h2 id="heading-table">Users Table</h2>
+        <p>Sort columns with <kbd>Enter</kbd> on the header. Navigate cells with <kbd>Tab</kbd>.</p>
+
+        <ui-table [columns]="tableColumns" [data]="tableData" [pageSize]="4" caption="System users list" />
+    </section>
+
+    <!-- ── MODAL ──────────────────────────────────────────────────── -->
+    <section id="section-modal" aria-labelledby="heading-modal">
+        <h2 id="heading-modal">Modal Dialog</h2>
+        <p>When the modal opens, focus moves automatically inside and is trapped.
+            Close with <kbd>Esc</kbd> or the close button. Focus returns to the original button.</p>
+
+        <ui-button label="Open Modal" variant="primary" ariaLabel="Open confirmation dialog" (click)="openModal()" />
+
+        <ui-modal [open]="modalOpen()" title="Confirm action" (closed)="closeModal()">
+            <p>Are you sure you want to continue with this action?
+                This operation cannot be undone.</p>
+            <div class="modal-actions">
+                <ui-button label="Confirm" variant="primary" ariaLabel="Confirm the action"
+                    (click)="closeModal(); showToast('Action confirmed.', 'success')" />
+                <ui-button label="Cancel" variant="secondary" ariaLabel="Cancel and close the dialog"
+                    (click)="closeModal()" />
+            </div>
+        </ui-modal>
+    </section>
+
+    <!-- ── TOAST ──────────────────────────────────────────────────── -->
+    <section id="section-toast" aria-labelledby="heading-toast">
+        <h2 id="heading-toast">Toast Notifications</h2>
+        <p>Messages are automatically announced by the screen reader via <code>aria-live</code>.
+            Close with <kbd>Esc</kbd> or wait for it to dismiss automatically.</p>
+
+        <div class="button-group" role="group" aria-label="Notification types">
+            <ui-button label="Success" variant="primary" ariaLabel="Show success notification"
+                (click)="showToast('Operation completed successfully.', 'success')" />
+            <ui-button label="Error" variant="secondary" ariaLabel="Show error notification"
+                (click)="showToast('An unexpected error occurred.', 'error')" />
+            <ui-button label="Warning" variant="secondary" ariaLabel="Show warning notification"
+                (click)="showToast('Please review your data before continuing.', 'warning')" />
+            <ui-button label="Info" variant="secondary" ariaLabel="Show informational notification"
+                (click)="showToast('You have 3 new messages.', 'info')" />
+        </div>
+    </section>
+
+</main>
+
+<!-- Toast (posicionado globalmente) -->
+<ui-toast [message]="toastMessage()" [visible]="toastVisible()" [type]="toastType()" [duration]="4000"
+    (visibleChange)="toastVisible.set($event)" />

@@ -2,6 +2,7 @@
 <div>
     <div class="backdrop" aria-hidden="true" (click)="close()"></div>
 
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events,@angular-eslint/template/interactive-supports-focus -->
     <div class="modal" (click)="close()">
         <div #modal class="modal-content" role="dialog" aria-modal="true" [attr.aria-labelledby]="titleId"
             [attr.aria-describedby]="bodyId" tabindex="-1" (click)="$event.stopPropagation()"
